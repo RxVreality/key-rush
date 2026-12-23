@@ -1,0 +1,10 @@
+{
+  "name": "my-key-giveaway",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-06-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": { "directory": "./public" },
+  "durable_objects": { "bindings": [{ "name": "RUSH", "class_name": "Rush" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Rush"] }]
+}

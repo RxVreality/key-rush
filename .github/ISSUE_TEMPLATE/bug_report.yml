@@ -1,0 +1,24 @@
+name: Something's broken
+description: The setup didn't work, a mini-game got stuck, or a key didn't show.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Don't paste game keys or your owner password here.** Everyone can read this. Cover them in screenshots too.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where did it happen?
+      description: The setup, the owner page, the public page, or the name of a mini-game.
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      description: Like "iPhone, Safari" or "Windows, Chrome".

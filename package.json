@@ -1,0 +1,22 @@
+{
+  "name": "my-key-giveaway",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "A game key giveaway played as a race through twelve mini-games.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  },
+  "cloudflare": {
+    "bindings": {
+      "ADMIN_PASSWORD": {
+        "description": "Make up a password for your owner page. Use **at least 12 characters**, and don't reuse one from another site. Anyone who has it can see your keys."
+      }
+    }
+  }
+}
