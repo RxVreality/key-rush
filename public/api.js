@@ -8,7 +8,7 @@ const post = async (path, body) => {
 export function live(on) {
   let ws, mine = null, race = null, tries = 0, sent = 0;
   const say = m => { if (ws?.readyState === 1) ws.send(JSON.stringify(m)); };
-  const refresh = async () => { const r = await fetch('/api/state'); if (!r.ok) throw Error('state'); on.state(await r.json()); };
+  const refresh = async () => { const r = await fetch('/api/state', { cache: 'no-store' }); if (!r.ok) throw Error('state'); on.state(await r.json()); };
   const connect = () => {
     ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/api/ws`);
     ws.onopen = () => { tries = 0; refresh().catch(() => {}); if (race) say({ t: 'race', prize: race }); };
@@ -18,6 +18,7 @@ export function live(on) {
   refresh().catch(on.down); connect();
   return {
     start: prize => post('start', { prize }), finish: (attempt, proof) => post('finish', { attempt, proof }), refresh,
+    leave: () => post('leave', {}),
     race(id) { race = id; sent = 0; say({ t: 'race', prize: id }); },
     progress(v) { const t = performance.now(); if (t - sent > 500) { sent = t; say({ t: 'p', v }); } },
   };
