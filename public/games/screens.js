@@ -157,6 +157,7 @@ export function play(kind, el, ch, io) {
   };
   const send = v => { if (over) return; catchUp(); if (!s.done && proof.length < 6000) { proof.push([s.k, v]); GAMES[kind].input(ch, s, v); } settle(); };
   const screen = SCREENS[kind](el, ch, send), off = screen.keys ? onKeys(screen.keys, send) : null;
+  const box = el.querySelector(':scope > svg')?.viewBox.baseVal; if (box) el.style.setProperty('--shape', box.width / box.height); // so nothing shows past the board's edge
   id = requestAnimationFrame(function frame() { if (over) return; id = requestAnimationFrame(frame); catchUp(); settle(); if (!over) screen.draw(s); });
   return () => { over = true; cancelAnimationFrame(id); off?.(); screen.stop?.(); };
 }
