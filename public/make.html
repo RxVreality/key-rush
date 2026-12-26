@@ -1,16 +1,22 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Make your own giveaway</title>
-<meta name="description" content="Set up your own game key giveaway with twelve mini-games. Free, and only you can see your keys."><meta name="theme-color" content="#14306e">
-<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
-<body class="plain"><header><div><h1>Make your own giveaway</h1><p>Your games, your keys and your own link, with the same twelve mini-games.</p></div></header>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Run your own key giveaway</title>
+<meta name="description" content="A walkthrough for running your own game key giveaway with twelve mini-games. Free, and only you can see your keys.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Saira+Stencil+One&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
+<body class="plain"><header><div class="say"><h1>Run your own</h1><p>Your games, your keys and your own link, with the same twelve mini-games. You don’t need to know any code, and it works from a phone.</p></div></header>
 <main>
-<section class="panel"><h2>Only you can see your keys</h2><p>Your giveaway is a separate copy that runs in your own Cloudflare account. Your keys are saved there and nowhere else. The people who made this have no way in, and the copy doesn’t report back to anyone.</p></section>
-<section class="panel"><h2>Set it up</h2><ol class="steps">
-<li><p><b>Make two free accounts.</b><br>You need one at <a href="https://github.com/signup" target="_blank" rel="noopener noreferrer">GitHub</a> and one at <a href="https://dash.cloudflare.com/sign-up" target="_blank" rel="noopener noreferrer">Cloudflare</a>. GitHub holds your copy of the code, and Cloudflare runs it.</p></li>
-<li><p><b>Press the setup button.</b><br>Sign in to both when it asks, and leave the suggested settings as they are.</p></li>
-<li><p><b>Make up an owner password.</b><br>Setup asks for <b>ADMIN_PASSWORD</b>. Replace what’s in the box with at least 12 characters that you don’t use anywhere else. Anyone who has it can see your keys.</p></li>
-<li><p><b>Open your owner page.</b><br>When setup finishes, Cloudflare shows your site’s link. Add <b>/admin</b> to the end of it and sign in.</p></li>
-<li><p><b>Add your games and keys, then open the doors.</b><br>Name your giveaway, paste in your list, and share your link.</p></li></ol>
-<div><a class="big" id="deploy" target="_blank" rel="noopener noreferrer" hidden>Set up my giveaway</a><p id="soon">The setup button will appear here once the code is public.</p></div></section>
-<section class="panel"><h2>Good to know</h2><p><b>Cost:</b> Cloudflare’s free plan is enough for most giveaways. If a page gets too busy for one day it pauses until the next, and you aren’t charged unless you choose a paid plan.</p><p><b>Fair play:</b> the server checks every finished game, but someone with the skills to write a script could still win. The limit on keys per person is a strong nudge and not a guarantee.</p><p><b>Afterward:</b> once your winners have redeemed their keys, use “Erase everything” on the owner page to clear them out.</p></section>
+<ol class="steps">
+<li><div><h2>Get some keys</h2><p>Any Steam keys work. A bundle is the cheapest way to get a stack of them, because every game in it comes with its own key.</p><ul class="shops" id="shops" hidden></ul><p>Don’t redeem the keys yourself. Once a key is on a Steam account, nobody else can use it.</p></div></li>
+<li><div><h2>Make two free accounts</h2><p>You need one at <a href="https://github.com/signup" target="_blank" rel="noopener noreferrer">GitHub</a>, which holds your copy of the code, and one at <a href="https://dash.cloudflare.com/sign-up" target="_blank" rel="noopener noreferrer">Cloudflare</a>, which runs it.</p></div></li>
+<li><div><h2>Press the setup button</h2><p>Sign in to both when it asks. The name you pick becomes part of your link. Leave the other settings as they are.</p><a class="big" id="deploy" target="_blank" rel="noopener noreferrer" hidden>Set up my giveaway</a><p id="soon">The setup button will appear here once the code is public.</p><p>It also asks for <b>ADMIN_PASSWORD</b>. Replace what’s in the box with a password of at least 12 characters that you don’t use anywhere else, and save it somewhere. Anyone who has it can see your keys.</p></div></li>
+<li><div><h2>Open your owner page</h2><p>When setup finishes, Cloudflare shows your site’s link. Put <b>/admin</b> on the end of it and sign in with that password.</p><pre>https://your-giveaway.your-name.workers.dev/admin</pre></div></li>
+<li><div><h2>Paste your keys in</h2><p>Open your order on the shop’s site and reveal the keys. Then select the whole page, copy it, and paste it into the box on your owner page. It finds the games and keys, and you check the list before anything is saved.</p><p>If a shop’s page doesn’t copy well, type one game per line instead:</p><pre>Name of the game | AAAAA-BBBBB-CCCCC</pre></div></li>
+<li><div><h2>Try it yourself</h2><p>Press “Start test mode” on the owner page. You can play every box for real while the doors are closed, and no key gets used up.</p></div></li>
+<li><div><h2>Open the doors</h2><p>Name your giveaway, pick an opening time and share your link. People see the boxes and a countdown. The mini-games stay hidden until the doors open, so nobody can practise or write a script early.</p><p>When it’s over and your winners have redeemed their keys, press “Erase everything” on the owner page.</p></div></li>
+</ol>
+<section class="panel"><h2>Good to know</h2>
+<p><b>Your keys stay with you.</b> Your giveaway is a separate copy in your own Cloudflare account. The people who made this have no way in, and the copy doesn’t report back to anyone.</p>
+<p><b>It’s free.</b> Cloudflare’s free plan is enough for most giveaways. If a page gets too busy for one day it pauses until the next, and you aren’t charged unless you choose a paid plan.</p>
+<p><b>It’s fair, but not bulletproof.</b> The server replays every finished game, and no box opens faster than a quick person could manage. Someone who can write a script could still win, and the limit on keys per person can be dodged by someone determined.</p>
+<p><b>It goes fast.</b> The first time we ran this, 29 keys were gone in under seven minutes.</p></section>
+<p><a href="index.html">Back to the boxes</a></p>
 </main><script type="module" src="make.js"></script></body></html>
