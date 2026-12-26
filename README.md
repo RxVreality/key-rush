@@ -31,7 +31,7 @@ You need a free [GitHub](https://github.com/signup) account and a free [Cloudfla
 
 **Paste all your keys at once.** Reveal the keys on your order page, copy the whole page and paste it in. It picks out the games and keys, and you check the list before anything is saved. If a page doesn't copy well, type one game per line, like `Name of the game | AAAAA-BBBBB-CCCCC`.
 
-**Test mode** lets you play every box for real while the doors are closed. Only you can see it, and it never uses up a key.
+**Test mode** lets you play every box for real while the doors are closed. Only you can see it, and it never uses up a key. You can even try it before your keys are in.
 
 You can also change:
 

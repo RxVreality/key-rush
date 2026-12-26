@@ -26,6 +26,8 @@ const sha = s => crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
 const rand = () => crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32;
 const keysOf = s => s.split('\n').map(k => k.trim()).filter(Boolean);
 const text = (v, max) => String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, max);
+// Before any keys are in, the owner can still try every game: one pretend box each, seen only in test mode.
+const PRACTICE = Object.entries(KINDS).map(([kind, k], i) => ({ id: -1 - i, title: `Practice: ${k.name}`, tag: '', kind, key: 'none', ready: 1, taken: 0, at: null, ms: null }));
 const link = v => { v = String(v ?? '').trim(); if (!v) return ''; const u = new URL(v); if (u.protocol !== 'https:' || u.username || u.password) throw 0; return u.href.slice(0, 500); };
 
 // The part of an address that belongs to the connection. IPv6 devices keep changing the second half, so only the first half counts.
@@ -62,10 +64,10 @@ export class Rush extends DurableObject {
 
   // Everything here is safe for anyone to see. Keys are never part of it, and neither are the games before the doors open.
   board(test = false) {
-    const shown = test || this.shown();
+    const shown = test || this.shown(), empty = test && !this.one('SELECT 1 FROM lockers LIMIT 1');
     return {
       site: this.setting('site'), open: this.isOpen(), opensAt: this.setting('opensAt'), now: Date.now(), maxWins: this.setting('maxWins'), racing: this.racing(test), shown, test,
-      prizes: this.all(`SELECT id, title, tag, kind, key<>'' AS ready, winner IS NOT NULL AS taken, won_at AS at, won_ms AS ms FROM lockers ORDER BY title COLLATE NOCASE, id`).map(p => shown ? p : { ...p, kind: '' }),
+      prizes: empty ? PRACTICE : this.all(`SELECT id, title, tag, kind, key<>'' AS ready, winner IS NOT NULL AS taken, won_at AS at, won_ms AS ms FROM lockers ORDER BY title COLLATE NOCASE, id`).map(p => shown ? p : { ...p, kind: '' }),
     };
   }
   mine(player) {
@@ -114,7 +116,7 @@ export class Rush extends DurableObject {
     if (path === 'start') {
       if (!test && !this.isOpen()) return oops('The doors aren’t open yet', 409);
       if (!test && this.tooOften(this.starts, line, STARTS_PER_MINUTE, 60_000)) return oops('That’s a lot of tries. Wait a minute, then go again.', 429);
-      const p = this.one('SELECT * FROM lockers WHERE id=?', Number(body.prize) || 0);
+      const want = Number(body.prize) || 0, p = test && PRACTICE.find(p => p.id === want) || this.one('SELECT * FROM lockers WHERE id=?', want);
       if (!p || !p.key) return oops('That box is empty', 404);
       if (p.winner) return oops('Someone already opened that one', 409);
       if (!test && this.overLimit(player, line)) return oops('You already have your share of keys. Leave some for the others!', 409);
@@ -133,7 +135,7 @@ export class Rush extends DurableObject {
       const wait = KINDS[a.kind].floor * 1000 - ran;
       if (wait > 0) { await new Promise(done => setTimeout(done, wait)); if (!again()) return over(); }
       const p = this.one('SELECT * FROM lockers WHERE id=?', a.locker);
-      if (test) { lose('test'); return json({ won: true, test: true, ms: Date.now() - a.started, title: p?.title ?? '', keys: ['TEST-RUN-ONLY'] }); } // a test run never touches the real key
+      if (test) { lose('test'); return json({ won: true, test: true, ms: Date.now() - a.started, title: (p || PRACTICE.find(p => p.id === a.locker))?.title ?? '', keys: ['TEST-RUN-ONLY'] }); } // a test run never touches the real key
       if (!p || !p.key || !this.isOpen()) return lose('closed');
       if (p.winner) return lose('taken', { ms: p.won_ms });
       if (this.overLimit(player, line)) return lose('limit');
